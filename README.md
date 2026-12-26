@@ -6,9 +6,9 @@ Kenset was an academic resource browser for NIT Karnataka, Surathkal. Students c
 
 ## Demo
 
-Open the vault, browse a course folder, switch to list view, and search for a file. This walkthrough uses sample course materials in a local copy of the previous website.
+Browse a course folder, switch to list view, and search for a sampling diagram. Open the file to preview it, choose **Compare**, then use **Compare with** to see how the same waveform looks at different sampling rates. The recording uses sample lab notes in a local copy of the archived website.
 
-[![Animated walkthrough of Kenset’s course browser and file search](docs/media/kenset-demo.gif)](docs/media/kenset-demo.mp4)
+[![Animated walkthrough of Kenset’s file preview and side-by-side comparison](docs/media/kenset-demo.gif)](docs/media/kenset-demo.mp4)
 
 [Watch the full-resolution video](docs/media/kenset-demo.mp4)
 

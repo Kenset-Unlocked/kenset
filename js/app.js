@@ -3229,8 +3229,11 @@ document.addEventListener('keydown', function(e) {
         currentPreviewName = name;
         if (title) title.textContent = name;
 
-        // Hide unnecessary header action buttons and footer to keep UI clean & minimal
-        ['modalCompareBtn', 'modalShareBtn', 'modalDownloadBtn', 'modalFooter'].forEach(id => {
+        const compareButton = document.getElementById('modalCompareBtn');
+        if (compareButton) {
+            compareButton.style.display = getCompareCandidates(filePath).length ? 'inline-flex' : 'none';
+        }
+        ['modalShareBtn', 'modalDownloadBtn', 'modalFooter'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'none';
         });
