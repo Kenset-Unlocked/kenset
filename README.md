@@ -16,9 +16,10 @@ Browse a course folder, switch to list view, and search for a sampling diagram. 
 
 | Path | Contents |
 | --- | --- |
-| `index.html`, `pages/` | Landing page, resource browser, dashboard, sign-in and contributor views |
-| `components/`, `js/`, `css/` | Shared interface, browser logic and styles |
-| `brand/`, `icons/` | Visual identity and app icons |
+| `web/index.html`, `web/pages/` | Landing page, resource browser, dashboard, sign-in and contributor views |
+| `web/components/`, `web/js/`, `web/css/` | Shared interface, browser logic and styles |
+| `web/brand/`, `web/icons/` | Visual identity and app icons |
+| `docs/media/` | Banner, animated preview and full walkthrough |
 | `supabase/` | Historical file-serving function and database migration |
 | `scripts/` | Local preview server and optional dataset tools |
 
@@ -26,7 +27,7 @@ From the repository root, run `python scripts/server.py` and open [the local pre
 
 ## Participate
 
-See the [contribution guide](CONTRIBUTING.md) for local checks and the scope of archive fixes.
+See the [contribution guide](CONTRIBUTING.md) for local checks and the scope of archive fixes. The [organization code of conduct](https://github.com/Kenset-Unlocked/.github/blob/main/CODE_OF_CONDUCT.md) applies to project discussions, issues and pull requests.
 
 ## Maintainer and sponsorship
 

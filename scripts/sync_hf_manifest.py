@@ -1,9 +1,14 @@
 import os
+from pathlib import Path
 import json
 import datetime
 from huggingface_hub import HfApi, login
 
 # The token is provided as an environment variable in GitHub Actions
+web_root = Path(__file__).resolve().parents[1] / "web"
+manifest_path = web_root / "data" / "files.json"
+changelog_path = web_root / "changelog.json"
+
 token = os.environ.get("HF_TOKEN")
 if not token:
     print("Warning: HF_TOKEN environment variable not set. Using existing manifest files.json if available.")
@@ -25,7 +30,7 @@ try:
     # Load previous manifest to keep track of addedAt dates
     old_files_dict = {}
     try:
-        with open('files.json', 'r', encoding='utf-8') as f:
+        with open(manifest_path, 'r', encoding='utf-8') as f:
             old_manifest = json.load(f)
             def extract_files(nodes):
                 for node in nodes:
@@ -46,7 +51,7 @@ try:
         raw_files = list(api.list_repo_tree(repo_id=repo_id, repo_type="dataset", token=token, recursive=True))
     except Exception as e:
         print(f"Warning: Could not fetch dataset tree from Hugging Face ({e}).")
-        if os.path.exists('files.json'):
+        if manifest_path.exists():
             print("Preserving existing files.json manifest for deployment.")
             exit(0)
         else:
@@ -186,18 +191,19 @@ try:
         'totalNew': len(recent_files),
         'days': days,
     }
-    with open('changelog.json', 'w', encoding='utf-8') as f:
+    with open(changelog_path, 'w', encoding='utf-8') as f:
         json.dump(changelog, f, indent=4)
     print(f"Generated changelog.json with {len(recent_files)} recent files across {len(days)} day(s).")
 
-    with open('files.json', 'w', encoding='utf-8') as f:
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(manifest_path, 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=4)
 
     print("Successfully generated files.json from Hugging Face!")
     
 except Exception as e:
     print(f"Error generating manifest: {e}")
-    if os.path.exists('files.json'):
+    if manifest_path.exists():
         print("Preserving existing files.json manifest for deployment.")
         exit(0)
     import traceback

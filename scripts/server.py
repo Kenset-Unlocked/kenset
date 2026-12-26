@@ -1,6 +1,9 @@
 import http.server
 import os
+from functools import partial
+from pathlib import Path
 
+WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
 PORT = 8080
 
 SECURITY_HEADERS = {
@@ -29,8 +32,7 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
             return html_path
 
         # 2. Try pages/<name>.html (e.g. /browse → pages/browse.html)
-        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        pages_path = os.path.join(project_root, 'pages', base_name + '.html')
+        pages_path = os.path.join(self.directory, 'pages', base_name + '.html')
         if os.path.exists(pages_path):
             return pages_path
 
@@ -48,7 +50,7 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass  # Suppress verbose logs
 
-Handler = CleanURLHandler
+Handler = partial(CleanURLHandler, directory=str(WEB_ROOT))
 
 class ReusableTCPServer(http.server.ThreadingHTTPServer):
     allow_reuse_address = True
