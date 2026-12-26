@@ -26,6 +26,12 @@ From the repository root, run `python scripts/server.py` and open [the local pre
 
 ## Participate
 
-See the [contribution guide](CONTRIBUTING.md) for local checks and the scope of archive fixes. To support Kenset, visit [GitHub Sponsors](https://github.com/sponsors/saivarshithm) or [Patreon](https://www.patreon.com/SaivarshithMitukula).
+See the [contribution guide](CONTRIBUTING.md) for local checks and the scope of archive fixes.
+
+## Maintainer and sponsorship
+
+Saivarshith Mitukula created Kenset and maintains this archive. [GitHub profile](https://github.com/saivarshithm) · [Personal website](https://saivarshithm.dev)
+
+You can support Saivarshith’s work on Kenset through [GitHub Sponsors](https://github.com/sponsors/saivarshithm) or [Patreon](https://www.patreon.com/SaivarshithMitukula).
 
 The source is licensed under [Apache 2.0](LICENSE).
