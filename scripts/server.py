@@ -19,7 +19,7 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
         if os.path.exists(local_path) and not os.path.isdir(local_path):
             return local_path
 
-        base_name = os.path.basename(local_path) or 'index'
+        base_name = os.path.basename(os.path.normpath(local_path)) or 'index'
         if base_name.endswith('.html'):
             base_name = base_name[:-5]
 

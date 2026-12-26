@@ -1,6 +1,16 @@
+![Kenset — illustrated course folders and signal notes](docs/media/kenset-banner.webp)
+
 # Kenset
 
 Kenset was an academic resource browser for NIT Karnataka, Surathkal. Students could search course notes and past exam papers, preview files side by side, and download selected resources. This repository preserves the previous website while the team develops the next version. The production domain is under maintenance.
+
+## Demo
+
+Open the vault, browse a course folder, switch to list view, and search for a file. This walkthrough uses sample course materials in a local copy of the previous website.
+
+[![Animated walkthrough of Kenset’s course browser and file search](docs/media/kenset-demo.gif)](docs/media/kenset-demo.mp4)
+
+[Watch the full-resolution video](docs/media/kenset-demo.mp4)
 
 ## Explore the source
 
@@ -12,7 +22,7 @@ Kenset was an academic resource browser for NIT Karnataka, Surathkal. Students c
 | `supabase/` | Historical file-serving function and database migration |
 | `scripts/` | Local preview server and optional dataset tools |
 
-From the repository root, run `python scripts/server.py` and open [the local preview](http://localhost:8080). The local server binds to loopback. Open `/?maintenance=preview` to preview the maintenance screen. Sign-in, downloads and submissions depend on separately configured services. The course library, contributor records and production configuration are excluded.
+From the repository root, run `python scripts/server.py` and open [the local preview](http://localhost:8080).
 
 ## Participate
 
