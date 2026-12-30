@@ -1,9 +1,0 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/dashboard", "destination": "/pages/dashboard.html" },
-    { "source": "/login", "destination": "/pages/login.html" },
-    { "source": "/browse", "destination": "/pages/browse.html" }
-  ]
-}
