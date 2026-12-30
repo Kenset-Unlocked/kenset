@@ -1,0 +1,30 @@
+# Credentials and local state
+.env
+.env.*
+*.env
+worker/.dev.vars
+worker/.dev.vars.*
+.vercel/
+.venv/
+venv/
+node_modules/
+worker/node_modules/
+worker/.wrangler/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# The archived Supabase/static application is not part of the active Vercel deployment.
+web/
+supabase/
+docs/media/
+
+# Private Hugging Face files and generated manifests must never be deployed.
+Files/
+files.json
+data/files.json
+
+# Legacy-only tools; keep the current Vercel build helper.
+scripts/server.py
+scripts/sync_hf_manifest.py
+scripts/upload_hf.py

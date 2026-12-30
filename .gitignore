@@ -6,6 +6,7 @@ config.js
 js/config.js
 .env
 .env.*
+!.env.example
 *.env
 
 # Ignore all user content files (now hosted on Hugging Face)
@@ -22,13 +23,29 @@ __pycache__/
 *.pyc
 **/__pycache__/
 
-# CI-generated clean-URL route directories (created by deploy.yml at build time)
+# Generated Vercel static output and local Vercel state
+/public/
+/.vercel/
+
+# Python and Worker local environments
+.venv/
+venv/
+worker/node_modules/
+worker/.dev.vars
+
+# Vercel clean-URL route directories
 browse/
 dashboard/
 login/
+signup/
 about/
 contributors/
+profile/
+links/
+changelog/
 Filevault-assests/
 kenset-assets/
 supabase/.temp/
-
+
+.vercel
+.env*

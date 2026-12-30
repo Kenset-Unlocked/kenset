@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Edit profile · Kenset</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <script src="/js/theme.js?v=1.0"></script>
+    <style>
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;padding:2rem}.wrap{width:min(100%,960px);margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}.brand{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}.back{color:var(--accent);text-decoration:none}#profile{min-height:20rem}.error{color:var(--danger)}
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <header class="top"><a class="brand" href="/">File<span>Vault</span></a><a class="back" href="/dashboard">Back to dashboard</a></header>
+        <h1>Edit your profile</h1>
+        <p>Manage your name, sign-in email, and account security.</p>
+        <div id="profile"></div>
+        <p id="profileError" class="error" role="status"></p>
+    </main>
+    <script src="/js/clerk-auth.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script>
+        (async function () {
+            if (!(await window.FVAuthGuard.require({ next: '/profile' }))) return;
+            var clerk = await window.FVClerk.load();
+            clerk.mountUserProfile(document.getElementById('profile'), { routing: 'hash' });
+        })().catch(function (error) {
+            document.getElementById('profileError').textContent = error.message || 'Profile settings are unavailable.';
+        });
+    </script>
+</body>
+</html>

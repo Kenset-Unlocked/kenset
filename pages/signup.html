@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Sign up · Kenset</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <script src="/js/theme.js?v=1.0"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse 60% 45% at 50% 0%, var(--accent-soft), transparent 60%), var(--bg);
+            color: var(--text);
+            font-family: Outfit, system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .auth-shell {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+        }
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--text);
+        }
+        .brand span { color: var(--accent); }
+        .auth-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .label {
+            margin: 0;
+            font: 600 0.72rem 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--green);
+        }
+        .auth-heading h1 {
+            margin: 0;
+            font-size: clamp(1.75rem, 4vw, 2.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+        .auth-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+            line-height: 1.5;
+            max-width: 38ch;
+        }
+        .card {
+            width: 100%;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-window);
+            text-align: left;
+        }
+        .card[hidden] { display: none; }
+        .request-invite label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+        .request-row {
+            display: flex;
+            gap: 0.55rem;
+        }
+        .request-row input {
+            flex: 1;
+            min-width: 0;
+            background: var(--bg-alt);
+            border: 1px solid var(--line);
+            border-radius: 0.7rem;
+            padding: 0.75rem 0.85rem;
+            color: var(--text);
+            font: inherit;
+        }
+        .request-row input:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+            border-color: var(--accent);
+        }
+        .request-row button {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border: 0;
+            border-radius: 0.7rem;
+            padding: 0.75rem 1.05rem;
+            font: 700 0.9rem Outfit, system-ui, sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .request-row button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .status {
+            min-height: 1.4rem;
+            margin: 0.75rem 0 0;
+            font-size: 0.86rem;
+        }
+        .status.error { color: var(--danger); }
+        .status.success { color: var(--green); }
+        .foot {
+            margin: 0.85rem 0 0;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+        .clerk-mount {
+            width: 100%;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .clerk-mount[hidden] { display: none; }
+        .clerk-mount > *,
+        .clerk-mount [class*="cl-rootBox"] {
+            margin-inline: auto !important;
+            max-width: 100% !important;
+        }
+        .clerk-mount [class*="cl-cardBox"],
+        .clerk-mount [class*="cl-card"] {
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .auth-links .back { color: var(--muted); font-size: 0.86rem; }
+        @media (max-width: 520px) {
+            body { padding: 1.5rem 0.9rem; }
+            .card { padding: 1.25rem; }
+            .request-row { flex-direction: column; }
+            .request-row button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-shell" aria-live="polite">
+        <a class="brand" href="/">File<span>Vault</span></a>
+
+        <div class="auth-heading">
+            <p class="label">Invitation-only access</p>
+            <h1 id="authTitle">Request an invite</h1>
+            <p id="authDescription">New accounts require an invitation sent to an email address from the approved domain.</p>
+        </div>
+
+        <section id="inviteCard" class="card">
+            <form id="inviteForm" class="request-invite">
+                <label for="inviteEmail">Email address</label>
+                <div class="request-row">
+                    <input id="inviteEmail" name="email" type="email" autocomplete="email" placeholder="you@nitk.edu.in" required>
+                    <button type="submit">Request invite</button>
+                </div>
+                <p id="inviteStatus" class="status" role="status"></p>
+                <p class="foot">The invite request is checked by the server. The allowed email domain is a Vercel setting.</p>
+            </form>
+        </section>
+
+        <div id="clerkMount" class="clerk-mount" hidden></div>
+
+        <div class="auth-links">
+            <span>Already have an account? <a id="signinLink" href="/login">Sign in</a></span>
+            <a class="back" href="/">← Back to the welcome page</a>
+        </div>
+    </main>
+
+    <script src="/js/clerk-auth.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script>
+        (async function () {
+            var params = new URLSearchParams(location.search);
+            var next = params.get('next') || '/dashboard';
+            try {
+                var parsed = new URL(next, location.origin);
+                if (parsed.origin !== location.origin || parsed.pathname.includes('..')) next = '/dashboard';
+                else next = parsed.pathname + parsed.search + parsed.hash;
+            } catch (_) { next = '/dashboard'; }
+
+            var signinUrl = '/login' + (params.get('next') ? '?next=' + encodeURIComponent(next) : '');
+            var signinLink = document.getElementById('signinLink');
+            if (signinLink) signinLink.href = signinUrl;
+
+            var ticketMode = params.has('__clerk_ticket');
+            var inviteCard = document.getElementById('inviteCard');
+            var mount = document.getElementById('clerkMount');
+            var title = document.getElementById('authTitle');
+            var description = document.getElementById('authDescription');
+            var form = document.getElementById('inviteForm');
+
+            if (ticketMode) {
+                title.textContent = 'Accept your invitation';
+                description.textContent = 'Finish creating your account with the invitation sent to your email.';
+                inviteCard.hidden = true;
+                mount.hidden = false;
+
+                try {
+                    var clerk = await window.FVClerk.load();
+                    if (clerk.user) {
+                        var check = await window.FVClerk.fetch('/api/v1/me');
+                        if (check.ok) { location.replace(next); return; }
+                        try { await clerk.signOut(); } catch (_) {}
+                    }
+                    clerk.mountSignUp(mount, { signInUrl: signinUrl, fallbackRedirectUrl: next });
+                } catch (error) {
+                    title.textContent = 'Sign-up is unavailable';
+                    description.textContent = error.message || 'Could not load sign up. Try again shortly.';
+                }
+                return;
+            }
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                var status = document.getElementById('inviteStatus');
+                var email = document.getElementById('inviteEmail').value.trim();
+                var button = form.querySelector('button[type="submit"]');
+                status.className = 'status';
+                status.textContent = 'Sending request…';
+                button.disabled = true;
+                try {
+                    var response = await fetch('/api/v1/auth/invitations', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: email })
+                    });
+                    var payload = await response.json().catch(function () { return {}; });
+                    if (!response.ok) throw new Error(payload.error && payload.error.message || 'Request could not be sent.');
+                    status.className = 'status success';
+                    status.textContent = payload.data && payload.data.message || 'If this address is eligible, check its inbox for an invitation.';
+                    form.reset();
+                } catch (error) {
+                    status.className = 'status error';
+                    status.textContent = error.message || 'Request could not be sent.';
+                } finally {
+                    button.disabled = false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

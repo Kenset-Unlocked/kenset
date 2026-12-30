@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kenset-downloads",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://kenset.me"
+  },
+  "env": {
+    "development": {
+      "vars": {
+        "ALLOWED_ORIGIN": "http://localhost:3000"
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=/browse">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>your vault · Kenset</title>
+    <meta name="description" content="Your private Kenset workspace.">
+    <!-- Defense-in-depth response headers; Vercel also sets the HTTP headers. -->
+
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <!-- X-Frame-Options must be set as an HTTP header, not a meta tag (the
+         browser will reject it). The CSP frame-ancestors directive below
+         provides equivalent protection. -->
+    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.workers.dev http://localhost:8787 https://huggingface.co https://*.hf.co https://*.aws.cdn.hf.co https://*.huggingface.co https://*.cloudfront.net https://*.amazonaws.com https://www.gravatar.com https://api.dicebear.com; media-src 'self' blob: https://*.workers.dev http://localhost:8787 https://huggingface.co https://*.hf.co https://*.aws.cdn.hf.co https://*.huggingface.co https://*.cloudfront.net https://*.amazonaws.com; connect-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://*.workers.dev http://localhost:8787 https://huggingface.co https://*.hf.co https://*.aws.cdn.hf.co https://*.huggingface.co https://*.cloudfront.net https://*.amazonaws.com https://api.counterapi.dev https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; frame-src https://*.clerk.accounts.dev https://*.clerk.com https://huggingface.co https://*.hf.co https://*.aws.cdn.hf.co https://*.huggingface.co https://*.cloudfront.net https://*.amazonaws.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; child-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/icons/brand/kenset-app-icon-dark.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <link rel="stylesheet" href="../css/style.css?v=8.3">
+    <script src="/js/theme.js?v=1.0"></script>
+    <!-- Prefetch PDF.js worker script for faster document load times -->
+    <link rel="prefetch" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" as="script">
+
+    <!-- PWA: manifest, theme color, iOS web app meta -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1D242B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kenset">
+</head>
+
+<body class="theme-midnight page-dashboard">
+    <script>if (window.FVTheme) window.FVTheme.apply(window.FVTheme.current(), { persist: false });</script>
+
+    <!-- Chart.js library for Community Bar Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PDF.js main library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Shared modules: maintenance gate + route guard -->
+    <script src="../js/maintenance.js?v=8.3"></script>
+    <script src="/js/clerk-auth.js?v=1.0"></script>
+    <script src="/js/auth-guard.js?v=9.0"></script>
+
+    <script>
+        (async () => {
+            // ── Maintenance Mode ─────────────────────────────────────────
+            // Blocks the page when /maintenance.json has "enabled": true.
+            if (!(await window.FVMaintenance.check())) return;
+
+            // Dashboard removed: forward directly to resources
+            window.location.replace('/browse');
+            return;
+
+            const ok = await window.FVAuthGuard.require({ next: '/dashboard' });
+            if (!ok) return;
+
+            // ── Normal app boot ──────────────────────────────────────────
+            try {
+                // Fetch the modular layout template and inject into DOM
+                const response = await fetch('../components/template.html?v=8.2');
+                if (!response.ok) throw new Error("Could not load template.html");
+                const html = await response.text();
+                document.body.insertAdjacentHTML('afterbegin', html);
+
+                // Load and run the core application logic
+                const script = document.createElement('script');
+                script.src = '../js/app.js?v=8.2';
+                script.defer = true;
+                document.body.appendChild(script);
+            } catch (e) {
+                console.error("Failed to initialize Kenset:", e);
+                document.body.innerHTML = `<div style="text-align:center; padding:100px 24px; color:#ef4444; font-family:sans-serif;"><h3>Initialization Failed</h3><p>Could not load app resources. Ensure a local web server is running.</p></div>`;
+            }
+        })();
+    </script>
+</body>
+
+</html>

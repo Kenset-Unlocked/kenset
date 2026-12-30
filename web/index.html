@@ -1,70 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-midnight">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>kenset.me — NITK course notes, crafted for focus</title>
-    <meta name="description" content="One shared academic workspace of notes, slides, PYQs and lab manuals for NITK students. Free, zero ads, instant open access.">
+    <title>Kenset — course notes, crafted for focus</title>
+    <meta name="description" content="A private library of course notes, slides, past papers, and lab manuals. Free, focused, and easy to search.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/icons/brand/kenset-app-icon-dark.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#fafafa">
+    <meta name="theme-color" content="#1D242B">
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <script src="/js/theme.js?v=1.0"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function () {
-            var local = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1 || location.protocol === 'file:';
-            var preview = false;
-            try { preview = new URLSearchParams(location.search).get('maintenance') === 'preview'; } catch (_) {}
-            if (!local || preview) {
-                var root = document.documentElement;
-                try {
-                    if (localStorage.getItem('vault-theme') === 'theme-ivory') root.setAttribute('data-fvm-init-theme', 'light');
-                } catch (_) {}
-                root.classList.add('fv-maint-checking');
-                setTimeout(function () { root.classList.remove('fv-maint-checking'); }, 2500);
-            }
-        })();
-    </script>
-    <style>
-        html.fv-maint-checking,
-        html.fv-maint-checking body {
-            background: #1D242B !important;
-        }
-        html.fv-maint-checking[data-fvm-init-theme="light"],
-        html.fv-maint-checking[data-fvm-init-theme="light"] body {
-            background: #FAFAFA !important;
-        }
-        html.fv-maint-checking body > :not(#fvMaintenanceOverlay) {
-            opacity: 0 !important;
-            visibility: hidden !important;
-        }
-    </style>
-    <script src="/js/maintenance.js?v=8.5"></script>
     <style>
         :root {
-            --canvas: #FAFAFA;
-            --surface: #FFFFFF;
-            --surface-muted: #F4F4F5;
-            --ink: #111111;
-            --ink-secondary: #666666;
-            --ink-tertiary: #8A8A93;
-            --border-hairline: rgba(0, 0, 0, 0.08);
-            --border-strong: rgba(0, 0, 0, 0.14);
-            --violet-accent: #7C3AED;
-            --violet-soft: #9333EA;
-            --stage-gradient: linear-gradient(135deg, #E9D5FF 0%, #C084FC 50%, #9333EA 100%);
-            --shadow-window: 0 24px 60px -15px rgba(0, 0, 0, 0.12), 0 4px 16px -4px rgba(0, 0, 0, 0.06);
-            --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.06);
             --spring: cubic-bezier(0.22, 1, 0.36, 1);
             --spring-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --traffic-red: #FF5F57;
+            --traffic-yellow: #FEBC2E;
+            --traffic-green: #28C840;
         }
+
+        /* Theme tokens are defined globally in /css/themes.css */
 
         *, *::before, *::after {
             box-sizing: border-box;
@@ -79,6 +43,7 @@
             font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
         body {
@@ -86,11 +51,12 @@
             color: var(--ink);
             line-height: 1.5;
             overflow-x: hidden;
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
         ::selection {
-            background: rgba(147, 51, 234, 0.16);
-            color: #111111;
+            background: var(--accent-soft);
+            color: var(--ink);
         }
 
         a {
@@ -107,7 +73,7 @@
         }
 
         :focus-visible {
-            outline: 2px solid var(--violet-soft);
+            outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
 
@@ -134,11 +100,11 @@
             height: 54px;
             padding: 0 8px 0 18px;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.8);
-            -webkit-backdrop-filter: blur(16px) saturate(180%);
-            backdrop-filter: blur(16px) saturate(180%);
+            background: var(--nav-background);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-hairline);
-            box-shadow: 0 4px 20px -6px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-card);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -156,16 +122,19 @@
         }
 
         .brand-mark svg {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
             flex-shrink: 0;
         }
+
+        .brand-mark .logo-mark-base { fill: var(--ink); }
+        .brand-mark .logo-mark-accent { fill: var(--accent); }
 
         .brand-badge {
             font-size: 11px;
             font-weight: 500;
             color: var(--ink-secondary);
-            background: rgba(0, 0, 0, 0.045);
+            background: var(--surface-muted);
             border: 1px solid var(--border-hairline);
             padding: 2px 7px;
             border-radius: 9999px;
@@ -192,26 +161,52 @@
             color: var(--ink);
         }
 
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-hairline);
+            border-radius: 50%;
+            background: var(--surface-muted);
+            color: var(--ink-secondary);
+            transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: rotate(-10deg);
+        }
+
+        .theme-toggle svg {
+            width: 17px;
+            height: 17px;
+        }
+
         .pill-cta {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: var(--ink);
-            color: #FFFFFF;
+            background: var(--accent);
+            color: var(--accent-contrast);
             font-size: 13.5px;
             font-weight: 500;
             letter-spacing: -0.01em;
             padding: 9px 18px;
             border-radius: 9999px;
             transition: transform 0.28s var(--spring-bounce), box-shadow 0.25s ease, background 0.2s ease;
-            box-shadow: 0 2px 10px rgba(17, 17, 17, 0.14);
+            box-shadow: var(--shadow-accent);
         }
 
         .pill-cta:hover {
             transform: scale(1.035);
-            box-shadow: 0 8px 22px rgba(17, 17, 17, 0.2);
-            background: #1d1d20;
+            box-shadow: var(--shadow-accent);
+            background: var(--accent-hover);
         }
 
         .pill-cta:active {
@@ -250,8 +245,8 @@
             width: 7px;
             height: 7px;
             border-radius: 9999px;
-            background: #9333EA;
-            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.16);
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
         .hero-title {
@@ -307,18 +302,16 @@
             border-radius: 24px;
             padding: clamp(18px, 3.4vw, 38px);
             background:
-                radial-gradient(at 15% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 50%),
-                radial-gradient(at 88% 82%, rgba(126, 34, 206, 0.35) 0%, transparent 55%),
+                radial-gradient(at 15% 15%, var(--inset-highlight) 0%, transparent 50%),
+                radial-gradient(at 88% 82%, var(--stage-glow) 0%, transparent 55%),
                 var(--stage-gradient);
-            border: 1px solid rgba(147, 51, 234, 0.16);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            border: 1px solid var(--accent-border);
+            box-shadow: inset 0 1px 0 var(--inset-highlight);
             overflow: hidden;
         }
 
         .macos-window {
-            background: rgba(255, 255, 255, 0.96);
-            -webkit-backdrop-filter: blur(20px);
-            backdrop-filter: blur(20px);
+            background: var(--window-background);
             border-radius: 18px;
             border: 1px solid var(--border-hairline);
             box-shadow: var(--shadow-window);
@@ -330,7 +323,7 @@
             height: 44px;
             padding: 0 16px;
             border-bottom: 1px solid var(--border-hairline);
-            background: rgba(250, 250, 251, 0.9);
+            background: var(--titlebar-background);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -351,9 +344,9 @@
             display: block;
         }
 
-        .tl-red { background: #FF5F57; border: 0.5px solid rgba(0, 0, 0, 0.12); }
-        .tl-yellow { background: #FEBC2E; border: 0.5px solid rgba(0, 0, 0, 0.12); }
-        .tl-green { background: #28C840; border: 0.5px solid rgba(0, 0, 0, 0.12); }
+        .tl-red { background: var(--traffic-red); border: 0.5px solid var(--border-hairline); }
+        .tl-yellow { background: var(--traffic-yellow); border: 0.5px solid var(--border-hairline); }
+        .tl-green { background: var(--traffic-green); border: 0.5px solid var(--border-hairline); }
 
         .window-address {
             display: inline-flex;
@@ -361,8 +354,8 @@
             gap: 7px;
             padding: 4px 14px;
             border-radius: 8px;
-            background: rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(0, 0, 0, 0.05);
+            background: var(--surface-muted);
+            border: 1px solid var(--border-hairline);
             font-size: 12px;
             font-weight: 500;
             color: var(--ink-secondary);
@@ -386,9 +379,9 @@
             height: 20px;
             padding: 0 5px;
             border-radius: 5px;
-            background: #FFFFFF;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+            background: var(--surface-raised);
+            border: 1px solid var(--border-hairline);
+            box-shadow: var(--shadow-pill);
             font-family: var(--font-mono);
             font-size: 10.5px;
             font-weight: 600;
@@ -404,7 +397,7 @@
 
         .app-sidebar {
             border-right: 1px solid var(--border-hairline);
-            background: #F9F9FB;
+            background: var(--surface-muted);
             padding: 14px 10px;
             display: flex;
             flex-direction: column;
@@ -436,14 +429,14 @@
         }
 
         .sidebar-item:hover {
-            background: rgba(0, 0, 0, 0.04);
+            background: var(--surface-hover);
             color: var(--ink);
         }
 
         .sidebar-item.active {
-            background: #FFFFFF;
+            background: var(--surface);
             color: var(--ink);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-pill);
             border: 1px solid var(--border-hairline);
         }
 
@@ -463,7 +456,7 @@
         .app-main {
             display: flex;
             flex-direction: column;
-            background: #FFFFFF;
+            background: var(--surface);
         }
 
         .app-toolbar {
@@ -521,6 +514,13 @@
             gap: 2px;
         }
 
+        .empty-state {
+            padding: 24px 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-tertiary);
+        }
+
         .file-row {
             display: flex;
             align-items: center;
@@ -533,11 +533,11 @@
         }
 
         .file-row:hover {
-            background: #F6F6F8;
+            background: var(--surface-hover);
         }
 
         .file-row.selected {
-            background: rgba(147, 51, 234, 0.06);
+            background: var(--accent-soft);
         }
 
         .file-row-left {
@@ -554,16 +554,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #F4F4F5;
+            background: var(--surface-muted);
             border: 1px solid var(--border-hairline);
             color: var(--ink);
             flex-shrink: 0;
         }
 
-        .file-icon-box.pdf { color: #DC2626; background: #FEF2F2; border-color: rgba(220, 38, 38, 0.12); }
-        .file-icon-box.slides { color: #D97706; background: #FFFBEB; border-color: rgba(217, 119, 6, 0.12); }
-        .file-icon-box.zip { color: #7C3AED; background: #F5F3FF; border-color: rgba(124, 58, 237, 0.14); }
-        .file-icon-box.code { color: #2563EB; background: #EFF6FF; border-color: rgba(37, 99, 235, 0.14); }
+        .file-icon-box.pdf { color: var(--danger); background: var(--danger-soft); border-color: var(--border-strong); }
+        .file-icon-box.slides { color: var(--warning); background: var(--warning-soft); border-color: var(--border-strong); }
+        .file-icon-box.zip { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+        .file-icon-box.code { color: var(--info); background: var(--info-soft); border-color: var(--border-strong); }
 
         .file-title {
             font-size: 13.5px;
@@ -597,17 +597,22 @@
             font-weight: 600;
             padding: 2px 8px;
             border-radius: 9999px;
-            background: rgba(0, 0, 0, 0.045);
+            background: var(--surface-muted);
             color: var(--ink-secondary);
             text-transform: uppercase;
             letter-spacing: 0.03em;
+        }
+
+        .file-badge.accent {
+            background: var(--accent-soft);
+            color: var(--accent);
         }
 
         .hero-preview-strip {
             margin-top: auto;
             padding: 11px 18px;
             border-top: 1px solid var(--border-hairline);
-            background: #FAFAFC;
+            background: var(--surface-muted);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -622,7 +627,7 @@
             gap: 6px;
             padding: 4px 11px;
             border-radius: 9999px;
-            background: #FFFFFF;
+            background: var(--surface-raised);
             border: 1px solid var(--border-hairline);
             font-size: 12px;
             font-weight: 500;
@@ -648,10 +653,9 @@
 
         .section-eyebrow {
             display: inline-block;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
-            letter-spacing: -0.01em;
-            color: var(--violet-accent);
+            color: var(--accent);
             margin-bottom: 14px;
         }
 
@@ -723,10 +727,10 @@
         }
 
         .feature-tab.active {
-            background: var(--ink);
-            color: #FFFFFF;
-            border-color: var(--ink);
-            box-shadow: 0 8px 20px -6px rgba(17, 17, 17, 0.28);
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-accent);
             transform: translateY(-1px);
         }
 
@@ -751,7 +755,7 @@
             gap: 16px;
             padding: 14px 20px;
             border-bottom: 1px solid var(--border-hairline);
-            background: #FAFAFC;
+            background: var(--surface-muted);
         }
 
         .feature-caption-bar p {
@@ -767,7 +771,7 @@
         /* Feature Mockup 1: Command Search */
         .cmd-stage {
             padding: 28px 20px;
-            background: radial-gradient(circle at 50% 0%, rgba(147, 51, 234, 0.06), transparent 65%), #FFFFFF;
+            background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%), var(--surface);
             min-height: 340px;
             display: flex;
             flex-direction: column;
@@ -779,9 +783,9 @@
             width: 100%;
             max-width: 580px;
             border-radius: 14px;
-            background: #FFFFFF;
+            background: var(--surface);
             border: 1px solid var(--border-strong);
-            box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.12);
+            box-shadow: var(--shadow-card);
             overflow: hidden;
         }
 
@@ -808,7 +812,7 @@
             gap: 6px;
             padding: 10px 14px;
             border-bottom: 1px solid var(--border-hairline);
-            background: #FAFAFB;
+            background: var(--surface-muted);
             flex-wrap: wrap;
         }
 
@@ -817,7 +821,7 @@
             font-weight: 500;
             padding: 3px 10px;
             border-radius: 9999px;
-            background: #FFFFFF;
+            background: var(--surface);
             border: 1px solid var(--border-hairline);
             color: var(--ink-secondary);
             transition: all 0.16s ease;
@@ -825,9 +829,9 @@
 
         .cmd-chip:hover,
         .cmd-chip.active {
-            background: var(--ink);
-            color: #FFFFFF;
-            border-color: var(--ink);
+            background: var(--accent);
+            color: var(--accent-contrast);
+            border-color: var(--accent);
         }
 
         .cmd-results {
@@ -846,7 +850,7 @@
 
         .cmd-result-item:hover,
         .cmd-result-item.first {
-            background: #F4F4F6;
+            background: var(--surface-hover);
         }
 
         .cmd-result-path {
@@ -864,7 +868,7 @@
 
         .pdf-sidebar {
             border-right: 1px solid var(--border-hairline);
-            background: #F9F9FB;
+            background: var(--surface-muted);
             padding: 12px;
             display: flex;
             flex-direction: column;
@@ -883,14 +887,14 @@
         }
 
         .pdf-doc-btn.active {
-            background: #FFFFFF;
+            background: var(--surface-raised);
             color: var(--ink);
             border-color: var(--border-hairline);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            box-shadow: var(--shadow-pill);
         }
 
         .pdf-canvas-pane {
-            background: #F2F2F5;
+            background: var(--canvas);
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -904,12 +908,12 @@
             gap: 10px;
             padding: 5px 12px;
             border-radius: 9999px;
-            background: #FFFFFF;
+            background: var(--surface);
             border: 1px solid var(--border-hairline);
             font-size: 12px;
             font-weight: 500;
             color: var(--ink-secondary);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: var(--shadow-pill);
         }
 
         .pdf-controls button {
@@ -920,16 +924,16 @@
         }
 
         .pdf-controls button:hover {
-            background: #F4F4F5;
+            background: var(--surface-hover);
         }
 
         .pdf-sheet {
             width: 100%;
             max-width: 470px;
-            background: #FFFFFF;
+            background: var(--surface);
             border-radius: 10px;
             border: 1px solid var(--border-hairline);
-            box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow-card);
             padding: 22px 24px;
         }
 
@@ -950,11 +954,43 @@
         .pdf-formula {
             padding: 10px 12px;
             border-radius: 8px;
-            background: #FAFAFC;
+            background: var(--surface-muted);
             border: 1px solid var(--border-hairline);
             font-family: var(--font-mono);
             font-size: 12px;
             color: var(--ink);
+        }
+
+        .download-preview-card {
+            width: min(100%, 460px);
+            padding: 20px;
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            background: var(--surface-raised);
+        }
+
+        .download-preview-file {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .download-preview-file strong {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--ink);
+        }
+
+        .download-preview-file span {
+            font-size: 12px;
+            color: var(--ink-tertiary);
+        }
+
+        .download-ready {
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 700;
         }
 
         /* Feature Mockup 3: Side-by-Side Compare */
@@ -973,11 +1009,11 @@
 
         .compare-pane:first-child {
             border-right: 1px solid var(--border-hairline);
-            background: #FFFFFF;
+            background: var(--surface);
         }
 
         .compare-pane:last-child {
-            background: #FAFAFC;
+            background: var(--surface-muted);
         }
 
         .compare-header {
@@ -993,7 +1029,7 @@
         .compare-q {
             padding: 12px 14px;
             border-radius: 10px;
-            background: #FFFFFF;
+            background: var(--surface-raised);
             border: 1px solid var(--border-hairline);
             font-size: 12.5px;
             color: var(--ink-secondary);
@@ -1006,63 +1042,7 @@
             margin-bottom: 4px;
         }
 
-        /* Feature Mockup 4: Batch ZIP Export */
-        .zip-stage {
-            padding: 20px;
-            min-height: 340px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .zip-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 11px 14px;
-            border-radius: 11px;
-            border: 1px solid var(--border-hairline);
-            background: #FFFFFF;
-            cursor: pointer;
-            transition: all 0.18s ease;
-        }
-
-        .zip-row.checked {
-            border-color: rgba(147, 51, 234, 0.35);
-            background: rgba(147, 51, 234, 0.04);
-        }
-
-        .zip-check {
-            width: 18px;
-            height: 18px;
-            border-radius: 6px;
-            border: 1.5px solid rgba(0, 0, 0, 0.22);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-            transition: all 0.16s ease;
-            flex-shrink: 0;
-        }
-
-        .zip-row.checked .zip-check {
-            background: var(--ink);
-            border-color: var(--ink);
-            color: #FFFFFF;
-        }
-
-        .zip-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            border-radius: 12px;
-            background: #F6F6F8;
-            border: 1px solid var(--border-hairline);
-        }
-
-        /* Feature Mockup 5: 2-Min Contribute */
+        /* Feature Mockup 5: Invite-only Access */
         .contrib-stage {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
@@ -1090,7 +1070,7 @@
             padding: 8px 11px;
             border-radius: 9px;
             border: 1px solid var(--border-hairline);
-            background: #FAFAFC;
+            background: var(--surface-muted);
             font-family: inherit;
             font-size: 13px;
             color: var(--ink);
@@ -1098,7 +1078,7 @@
 
         .contrib-wall {
             padding: 22px;
-            background: #FAFAFC;
+            background: var(--surface-muted);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -1110,7 +1090,7 @@
             justify-content: space-between;
             padding: 10px 12px;
             border-radius: 10px;
-            background: #FFFFFF;
+            background: var(--surface-raised);
             border: 1px solid var(--border-hairline);
             font-size: 13px;
         }
@@ -1119,8 +1099,8 @@
             width: 26px;
             height: 26px;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #E9D5FF, #9333EA);
-            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+            color: var(--accent-contrast);
             font-size: 11px;
             font-weight: 600;
             display: inline-flex;
@@ -1147,8 +1127,12 @@
         .marquee-track {
             display: flex;
             width: max-content;
-            gap: 12px;
             animation: marquee-left 34s linear infinite;
+        }
+
+        .marquee-track > * {
+            flex: 0 0 auto;
+            margin-right: 12px;
         }
 
         .marquee-track.reverse {
@@ -1175,9 +1159,9 @@
             gap: 8px;
             padding: 9px 16px;
             border-radius: 9999px;
-            background: #FFFFFF;
+            background: var(--surface-raised);
             border: 1px solid var(--border-hairline);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--shadow-pill);
             font-size: 13.5px;
             font-weight: 500;
             color: var(--ink);
@@ -1187,14 +1171,14 @@
         .marquee-pill svg {
             width: 14px;
             height: 14px;
-            color: var(--violet-soft);
+            color: var(--accent);
         }
 
         .marquee-dot {
             width: 4px;
             height: 4px;
             border-radius: 9999px;
-            background: rgba(0, 0, 0, 0.18);
+            background: var(--ink-tertiary);
             align-self: center;
         }
 
@@ -1208,13 +1192,13 @@
             border-radius: 24px;
             padding: clamp(20px, 3vw, 34px);
             background:
-                radial-gradient(at 80% 10%, rgba(255, 255, 255, 0.55), transparent 55%),
-                linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 50%, #D8B4FE 100%);
-            border: 1px solid rgba(147, 51, 234, 0.14);
+                radial-gradient(at 80% 10%, var(--inset-highlight), transparent 55%),
+                var(--stage-gradient);
+            border: 1px solid var(--accent-border);
         }
 
         .ecosystem-frame {
-            background: rgba(255, 255, 255, 0.94);
+            background: var(--window-background);
             border-radius: 18px;
             border: 1px solid var(--border-hairline);
             box-shadow: var(--shadow-window);
@@ -1229,7 +1213,7 @@
         }
 
         .eco-cell {
-            background: #FFFFFF;
+            background: var(--surface);
             padding: 24px 22px;
             display: flex;
             flex-direction: column;
@@ -1238,14 +1222,14 @@
         }
 
         .eco-cell:hover {
-            background: #FAFAFC;
+            background: var(--surface-hover);
         }
 
         .eco-icon {
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background: #F6F6F9;
+            background: var(--surface-muted);
             border: 1px solid var(--border-hairline);
             display: flex;
             align-items: center;
@@ -1306,11 +1290,11 @@
         .faq-list {
             max-width: 672px;
             margin: 36px auto 0;
-            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-top: 1px solid var(--border-hairline);
         }
 
         .faq-item {
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--border-hairline);
         }
 
         .faq-trigger {
@@ -1363,9 +1347,9 @@
 
         /* 9. Structured 3-Column Footer */
         footer {
-            border-top: 1px solid rgba(0, 0, 0, 0.09);
+            border-top: 1px solid var(--border-hairline);
             padding: 48px 0 64px;
-            background: #FFFFFF;
+            background: var(--surface);
         }
 
         .footer-grid {
@@ -1416,7 +1400,7 @@
             position: fixed;
             inset: 0;
             z-index: 120;
-            background: rgba(17, 17, 17, 0.36);
+            background: var(--overlay-scrim);
             -webkit-backdrop-filter: blur(6px);
             backdrop-filter: blur(6px);
             display: none;
@@ -1432,7 +1416,7 @@
         .changelog-dialog {
             width: 100%;
             max-width: 540px;
-            background: #FFFFFF;
+            background: var(--surface);
             border-radius: 20px;
             border: 1px solid var(--border-hairline);
             box-shadow: var(--shadow-window);
@@ -1457,7 +1441,7 @@
         .cl-entry {
             padding: 14px 16px;
             border-radius: 12px;
-            background: #FAFAFC;
+            background: var(--surface-muted);
             border: 1px solid var(--border-hairline);
         }
 
@@ -1472,7 +1456,7 @@
             font-family: var(--font-mono);
             font-size: 12px;
             font-weight: 600;
-            color: var(--violet-accent);
+            color: var(--accent);
         }
 
         .cl-date {
@@ -1484,6 +1468,19 @@
             font-size: 13.5px;
             color: var(--ink-secondary);
             line-height: 1.55;
+        }
+
+        .modal-close {
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: var(--ink-secondary);
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .modal-close:hover {
+            background: var(--surface-hover);
+            color: var(--ink);
         }
 
         /* Scroll Reveal */
@@ -1528,8 +1525,19 @@
         }
 
         @media (max-width: 600px) {
+            .nav-wrap {
+                padding-inline: 12px;
+            }
+            .nav-bar {
+                gap: 8px;
+                padding-left: 12px;
+            }
             .nav-links {
                 display: none;
+            }
+            .pill-cta {
+                padding-inline: 12px;
+                font-size: 12px;
             }
             .app-inline-search {
                 width: 148px;
@@ -1552,28 +1560,39 @@
     </style>
 </head>
 <body id="top">
+    <script>
+        (function () {
+            var themes = ['theme-midnight', 'theme-ivory', 'theme-forest', 'theme-black-forest'];
+            var theme = themes.find(function (name) {
+                return document.documentElement.classList.contains(name);
+            }) || 'theme-midnight';
+            document.body.classList.add(theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim());
+        })();
+    </script>
 
     <!-- 1. Minimal Top Navigation Bar -->
     <div class="nav-wrap">
         <header class="nav-bar">
-            <a class="brand-mark" href="/" aria-label="kenset.me home">
+            <a class="brand-mark" href="/" aria-label="Kenset home">
                 <svg viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                    <rect x="2" y="2" width="252" height="252" rx="56" fill="#1D242B" stroke="var(--logo-ring, transparent)" stroke-width="4"/>
-                    <rect x="52" y="46" width="36" height="160" rx="6" fill="#FAFAFA"/>
-                    <path fill="#C7EEFF" d="M 158 46 H 204 L 102 148 V 102 Z"/>
-                    <path fill="#0077C0" d="M 111 159 L 134 136 L 204 206 H 158 Z"/>
+                    <path class="logo-mark-base" d="M 64 40 H 96 V 216 H 64 Z M 96 40 H 192 V 72 H 96 Z"/>
+                    <path class="logo-mark-accent" d="M 96 112 H 176 V 144 H 96 Z"/>
                 </svg>
-                <span>kenset.me</span>
-                <span class="brand-badge">NITK</span>
+                <span>Kenset</span>
             </a>
 
             <nav class="nav-links" aria-label="Primary navigation">
                 <a href="#top">Home</a>
                 <a href="#features">Features</a>
-                <button type="button" onclick="openChangelog()">Changelog</button>
+                <a href="/changelog">Changelog</a>
             </nav>
 
-            <a href="/browse/" id="topAuthBtn" class="pill-cta">Browse Notes</a>
+            <button type="button" class="theme-toggle" id="landingThemeToggle" aria-label="Change theme" title="Change theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <a href="/login" id="topAuthBtn" class="pill-cta">Sign in / Request Invite</a>
         </header>
     </div>
 
@@ -1583,19 +1602,19 @@
             <div class="container">
                 <div class="hero-pill-meta">
                     <span class="hero-pill-dot" aria-hidden="true"></span>
-                    <span>Academic workspace for NITK Surathkal</span>
+                    <span>Your academic workspace</span>
                 </div>
 
                 <h1 class="hero-title">Course notes, crafted for focus.</h1>
 
                 <p class="hero-subtitle">
-                    One fast, searchable drive of notes, slides, PYQs, and lab manuals.
-                    Built for 2 AM exam prep — zero ads, zero login friction.
+                    One searchable library of notes, slides, PYQs, and lab manuals.
+                    Sign in with an invitation to browse and download private files.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="/browse/" class="pill-cta pill-cta-lg">
-                        <span>Open Kenset Vault</span>
+                    <a href="/login" class="pill-cta pill-cta-lg">
+                        <span>Sign in or request an invitation</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
@@ -1606,7 +1625,7 @@
                         <span class="sep">•</span>
                         <span><strong id="statSize">12+ GB</strong> curated notes</span>
                         <span class="sep">•</span>
-                        <span><strong id="statContrib">NITK</strong> community powered</span>
+                        <span><strong id="statContrib">3 contributors</strong> community powered</span>
                         <span class="sep">•</span>
                         <span>Zero telemetry</span>
                     </div>
@@ -1626,7 +1645,7 @@
                                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                                 </svg>
-                                <span>kenset.me/browse</span>
+                                <span>Kenset/browse</span>
                             </div>
                             <div class="window-kbd-hint">
                                 <span class="kbd">⌘</span><span class="kbd">K</span>
@@ -1674,7 +1693,7 @@
                                         <strong id="heroFolderTitle">EEE Core</strong>
                                     </div>
                                     <div class="app-inline-search">
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A8A93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--ink-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                                         <input id="heroMockSearch" type="text" placeholder="Filter this shelf..." aria-label="Filter mock files">
                                     </div>
                                 </div>
@@ -1683,7 +1702,7 @@
 
                                 <div class="hero-preview-strip">
                                     <span id="heroSelectedStatus">Click any folder or file to inspect metadata</span>
-                                    <a href="/browse/" class="hero-preview-pill">
+                                    <a href="/browse" class="hero-preview-pill">
                                         <span>Open live browser</span>
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                                     </a>
@@ -1703,8 +1722,8 @@
                     <p class="manifesto-copy">
                         College notes got trapped inside chaotic WhatsApp forwards, dead Drive links, and bloated portals.
                         Kenset strips it back to what actually helps at 2 AM:
-                        <strong>instant Ctrl+K search</strong>, <strong>in-tab PDF previews</strong>,
-                        <strong>one-click ZIP bundles</strong>, and <strong>zero logins or ads</strong>.
+                        <strong>instant Ctrl/⌘+K command search</strong>, <strong>in-tab PDF previews</strong>,
+                        <strong>streamed downloads</strong>, and <strong>invite-only access</strong>.
                     </p>
                 </div>
             </div>
@@ -1731,13 +1750,13 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
                         <span>Side-by-Side Compare</span>
                     </button>
-                    <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="zip">
+                    <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="downloads">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Batch ZIP Export</span>
+                        <span>Streamed Downloads</span>
                     </button>
                     <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="contribute">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                        <span>2-Min Contribute</span>
+                        <span>Invite-only Access</span>
                     </button>
                 </div>
 
@@ -1749,7 +1768,7 @@
                                 <i class="tl-yellow"></i>
                                 <i class="tl-green"></i>
                             </div>
-                            <div class="window-address" id="featureWindowUrl">kenset.me/browse#search</div>
+                            <div class="window-address" id="featureWindowUrl">Kenset/browse#search</div>
                             <div class="window-kbd-hint"><span id="featureWindowTag">Interactive Demo</span></div>
                         </div>
                         <div id="featureStagePanel" class="feature-stage-panel"></div>
@@ -1772,7 +1791,7 @@
                     <span class="marquee-dot" aria-hidden="true"></span>
                     <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>No Ads or Paywalls</span>
                     <span class="marquee-dot" aria-hidden="true"></span>
-                    <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Client-Side ZIP</span>
+                    <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Native Downloads</span>
                     <span class="marquee-dot" aria-hidden="true"></span>
 
                     <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Zero Telemetry</span>
@@ -1785,7 +1804,7 @@
                     <span class="marquee-dot" aria-hidden="true"></span>
                     <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>No Ads or Paywalls</span>
                     <span class="marquee-dot" aria-hidden="true"></span>
-                    <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Client-Side ZIP</span>
+                    <span class="marquee-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Native Downloads</span>
                     <span class="marquee-dot" aria-hidden="true"></span>
                 </div>
 
@@ -1835,7 +1854,7 @@
                                 <i class="tl-yellow"></i>
                                 <i class="tl-green"></i>
                             </div>
-                            <div class="window-address">kenset.me · ecosystem</div>
+                            <div class="window-address">Kenset · ecosystem</div>
                             <div class="window-kbd-hint">v2.7</div>
                         </div>
 
@@ -1858,29 +1877,29 @@
                                 <div class="eco-icon">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                                 </div>
-                                <h3>Client-Side JSZip</h3>
-                                <p>Bundle entire course folders into one clean archive locally in memory — zero server queues or wait timers.</p>
+                                <h3>Large File Support</h3>
+                                <p>Download large resources directly in your browser.</p>
                             </div>
                             <div class="eco-cell">
                                 <div class="eco-icon">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                                 </div>
-                                <h3>Edge Asset CDN</h3>
-                                <p>Synced automatically via CI manifests and served over Hugging Face edge endpoints with smart caching.</p>
+                                <h3>Fast File Access</h3>
+                                <p>Find resources quickly and download them with a smooth, reliable experience.</p>
                             </div>
                             <div class="eco-cell">
                                 <div class="eco-icon">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                                 </div>
-                                <h3>Google Drive Intake</h3>
-                                <p>Already have notes in Drive? Drop a link in the contribute modal and it’s reviewed straight into the vault.</p>
+                                <h3>Private File Library</h3>
+                                <p>Sign in with an invitation to browse and download the private library.</p>
                             </div>
                             <div class="eco-cell">
                                 <div class="eco-icon">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
                                 </div>
-                                <h3>3 Workspace Themes</h3>
-                                <p>Switch anytime inside the vault between Midnight Indigo, Oxford Ivory, and Forest Mint for late-night reading.</p>
+                                <h3>4 Workspace Themes</h3>
+                                <p>Switch anytime inside the vault between Midnight Indigo, Oxford Ivory, Forest Mint, and Black Forest with purple accents.</p>
                             </div>
                         </div>
                     </div>
@@ -1896,14 +1915,14 @@
                     <span>And ready in one click.</span>
                 </h2>
                 <div class="conversion-actions">
-                    <a href="/browse/" class="pill-cta pill-cta-lg">
+                    <a href="/browse" class="pill-cta pill-cta-lg">
                         <span>Browse Notes Now</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
                     </a>
-                    <span class="conversion-meta">No sign-up wall · Open for every NITK student</span>
+                    <span class="conversion-meta">Invitation-only access · Request an invitation to join</span>
                 </div>
             </div>
         </section>
@@ -1913,18 +1932,18 @@
             <div class="container">
                 <div class="section-header reveal">
                     <h2 class="section-title">Questions, answered.</h2>
-                    <p class="section-desc">Everything about how kenset.me runs, who builds it, and what goes inside.</p>
+                    <p class="section-desc">Everything about how Kenset runs, who builds it, and what goes inside.</p>
                 </div>
 
                 <div class="faq-list reveal">
                     <div class="faq-item open">
                         <button type="button" class="faq-trigger" aria-expanded="true">
-                            <span>Who is kenset.me built for?</span>
+                            <span>Who is Kenset built for?</span>
                             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
                         <div class="faq-body">
                             <div class="faq-body-inner">
-                                <p>Every student at NIT Karnataka, Surathkal. The shelves are deeply stocked for EEE courses right now alongside 1st-year common subjects, and new branches are continually added whenever seniors and batchmates share their folders.</p>
+                                <p>Kenset is for students looking for a clear, searchable place to find course notes, past papers, lab materials, and shared study resources.</p>
                             </div>
                         </div>
                     </div>
@@ -1936,7 +1955,7 @@
                         </button>
                         <div class="faq-body">
                             <div class="faq-body-inner">
-                                <p>Kenset is an indie student project created and maintained by Sai Varshith M (EEE, NITK) between labs. After spending too many mid-sem nights scrolling through WhatsApp chats for a single unit PDF, it felt obvious to put everything in one fast, clean vault.</p>
+                                <p>Kenset was created to make course materials easier to organize and find. Instead of searching through scattered chats and folders, students can look through one clean, searchable library.</p>
                             </div>
                         </div>
                     </div>
@@ -1960,7 +1979,7 @@
                         </button>
                         <div class="faq-body">
                             <div class="faq-body-inner">
-                                <p>Kenset pre-indexes every file path into a compact static manifest, caches core assets in a Service Worker, and renders PDFs and multi-file ZIP bundles directly in your browser — so searching takes milliseconds instead of waiting for nested Drive pages to load.</p>
+                                <p>The library is available to signed-in members. Files can be previewed in your browser, and the library listing stays private.</p>
                             </div>
                         </div>
                     </div>
@@ -1986,38 +2005,35 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a class="brand-mark" href="/" aria-label="kenset.me home">
+                    <a class="brand-mark" href="/" aria-label="Kenset home">
                         <svg viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                            <rect x="2" y="2" width="252" height="252" rx="56" fill="#1D242B" stroke="var(--logo-ring, transparent)" stroke-width="4"/>
-                            <rect x="52" y="46" width="36" height="160" rx="6" fill="#FAFAFA"/>
-                            <path fill="#C7EEFF" d="M 158 46 H 204 L 102 148 V 102 Z"/>
-                            <path fill="#0077C0" d="M 111 159 L 134 136 L 204 206 H 158 Z"/>
+                            <path class="logo-mark-base" d="M 64 40 H 96 V 216 H 64 Z M 96 40 H 192 V 72 H 96 Z"/>
+                            <path class="logo-mark-accent" d="M 96 112 H 176 V 144 H 96 Z"/>
                         </svg>
-                        <span>kenset.me</span>
+                        <span>Kenset</span>
                     </a>
-                    <p>NITK course notes, slides, PYQs, and lab manuals — organized in one calm workspace.</p>
-                    <div class="footer-maker">Made with &hearts; by Sai Varshith M</div>
+                    <p>Course notes, slides, past papers, and lab manuals — organized in one calm workspace.</p>
                 </div>
 
                 <div class="footer-col">
                     <h4>Product</h4>
-                    <a href="/browse/">Browse Vault</a>
+                    <a href="/browse">Browse Vault</a>
                     <a href="#features">Features</a>
-                    <button type="button" onclick="openChangelog()">Changelog</button>
+                    <a href="/changelog">Changelog</a>
                     <a href="/about/">About</a>
                 </div>
 
                 <div class="footer-col">
                     <h4>Resources</h4>
                     <a href="/contributors/">Contributors</a>
-                    <a href="/browse/">Contribute Notes</a>
+                    <a href="/browse">Browse Notes</a>
+                    <a href="/links">Useful Links</a>
                     <a href="#faq">FAQ &amp; Privacy</a>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Social</h4>
-                    <a href="https://github.com/Kenset-Unlocked/kenset" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://github.com/Kenset-Unlocked/kenset/issues">Issues</a>
+                    <h4>Community</h4>
+                    <a href="https://chat.whatsapp.com/KOCHSdeMUbeFJreU4cSS1P" target="_blank" rel="noopener">WhatsApp Group</a>
                 </div>
             </div>
         </div>
@@ -2032,8 +2048,8 @@
                     <i class="tl-yellow"></i>
                     <i class="tl-green"></i>
                 </div>
-                <div class="window-address" id="changelogTitle">kenset.me · changelog</div>
-                <button type="button" onclick="closeChangelog()" style="font-size:12.5px;font-weight:500;color:#666666;padding:4px 8px;">Done</button>
+                <div class="window-address" id="changelogTitle">Kenset · changelog</div>
+                <button type="button" class="modal-close" onclick="closeChangelog()">Done</button>
             </div>
             <div class="changelog-body" id="changelogList">
                 <div class="cl-entry">
@@ -2048,37 +2064,56 @@
                         <span class="cl-ver">v2.6 · Open Vault</span>
                         <span class="cl-date">Archive Update</span>
                     </div>
-                    <p>Opened direct zero-login access to all course shelves, upgraded PDF.js reader, and added client-side multi-file ZIP bundling.</p>
+                    <p>Added invite-only sign-in, a private file browser, and direct streamed downloads.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="/js/config.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/maintenance.js?v=9.0"></script>
+    <script src="/js/clerk-auth.js?v=1.0"></script>
     <script>
-        /* Preserve Maintenance Gate & Supabase Session Check */
-        FVMaintenance.check().then(function (ok) {
-            if (!ok || !window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) return;
+        var landingThemes = window.FVTheme.THEMES;
+        var landingThemeLabels = window.FVTheme.LABELS;
+
+        function applyLandingTheme(theme, persist) {
+            var next = window.FVTheme.apply(theme, { persist: persist });
+            var themeName = landingThemeLabels[next] || 'Midnight';
+            var themeButton = document.getElementById('landingThemeToggle');
+            if (themeButton) {
+                themeButton.setAttribute('aria-label', 'Change theme. Current theme: ' + themeName);
+                themeButton.title = 'Current theme: ' + themeName + ' (click to change)';
+            }
+        }
+
+        function cycleLandingTheme() {
+            applyLandingTheme(window.FVTheme.cycle(), false);
+        }
+
+        document.getElementById('landingThemeToggle').addEventListener('click', cycleLandingTheme);
+        window.addEventListener('storage', function (event) {
+            if (event.key === 'vault-theme') applyLandingTheme(event.newValue, false);
+        });
+        applyLandingTheme(window.FVTheme.current(), false);
+
+        FVMaintenance.check().then(async function (ok) {
+            if (!ok) return;
             try {
-                window.supabaseClient = window.supabase.createClient(
-                    window.SUPABASE_URL,
-                    window.SUPABASE_ANON_KEY,
-                    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
-                );
-                window.supabaseClient.auth.getSession().then(function (res) {
-                    if (res && res.data && res.data.session) {
-                        var t = document.getElementById('topAuthBtn');
-                        if (t) {
-                            t.textContent = 'Open Vault';
-                            t.href = '/browse/';
+                var clerk = await window.FVClerk.load();
+                if (clerk.user) {
+                    var response = await window.FVClerk.fetch('/api/v1/me');
+                    if (response.ok) {
+                        var button = document.getElementById('topAuthBtn');
+                        if (button) {
+                            button.textContent = 'Open Vault';
+                            button.href = '/dashboard';
                         }
                     }
-                }).catch(function () {});
-            } catch (e) {}
+                }
+            } catch (_) {}
         });
 
-        /* Live Stats from /data/files.json & /data/contributors.json */
+        /* Public contributor summary; private file metadata is API-only. */
         function countUp(el, target, suffix) {
             if (!el) return;
             var dur = 950;
@@ -2104,39 +2139,13 @@
             requestAnimationFrame(tick);
         }
 
-        fetch('/data/files.json?t=' + Date.now())
-            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-            .then(function (m) {
-                var totalFiles = 0;
-                var totalBytes = 0;
-                function walk(nodes) {
-                    if (!nodes) return;
-                    nodes.forEach(function (n) {
-                        if (n.type === 'dir') {
-                            walk(n.children);
-                        } else {
-                            totalFiles++;
-                            if (n.size) totalBytes += n.size;
-                        }
-                    });
-                }
-                walk(m.files);
-                if (totalFiles > 0) {
-                    countUp(document.getElementById('statFiles'), totalFiles, '');
-                    var gb = totalBytes / (1024 * 1024 * 1024);
-                    countUpFloat(document.getElementById('statSize'), gb, ' GB');
-                }
-            })
-            .catch(function () {});
-
         var cachedContributors = [
-            { name: 'Sai Varshith', badge: 'Core' },
+            { name: 'Core Contributor', badge: 'Core' },
             { name: 'Ananya Rao', badge: 'Helper' },
             { name: 'Rohan Hegde', badge: 'Contributor' }
         ];
 
         (function loadContribStats() {
-            var liveUrl = window.ENV && window.ENV.CONTRIBUTORS_URL;
             var targetEl = document.getElementById('statContrib');
 
             function applyCount(list) {
@@ -2155,14 +2164,7 @@
                     .catch(function () {});
             }
 
-            if (liveUrl) {
-                fetch(liveUrl)
-                    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-                    .then(applyCount)
-                    .catch(fetchLocal);
-            } else {
-                fetchLocal();
-            }
+            fetchLocal();
         })();
 
         /* Hero Interactive Mockup */
@@ -2230,7 +2232,7 @@
 
             var listEl = document.getElementById('heroFileList');
             if (!filtered.length) {
-                listEl.innerHTML = '<div style="padding:32px 12px;text-align:center;font-size:13px;color:#8A8A93;">No matching files in ' + shelf.title + '.</div>';
+                listEl.innerHTML = '<div class="empty-state">No matching files in ' + shelf.title + '.</div>';
                 return;
             }
 
@@ -2278,7 +2280,6 @@
         var cmdQuery = '';
         var pdfPage = 1;
         var pdfActiveDoc = 0;
-        var zipChecked = [true, true, false, true];
 
         var cmdIndex = [
             { title: 'EMI Unit 3 — Transformers Handwritten.pdf', path: '2nd Year / EEE / EE204', size: '4.2 MB' },
@@ -2306,21 +2307,14 @@
             }
         ];
 
-        var zipItems = [
-            { name: 'Signals_Notes_Complete.pdf', sizeMB: 6.4 },
-            { name: 'Signals_MidSem_2022_2024.pdf', sizeMB: 4.1 },
-            { name: 'Signals_MATLAB_Lab_Scripts.zip', sizeMB: 9.8 },
-            { name: 'Signals_Formula_Sheet.pdf', sizeMB: 1.2 }
-        ];
-
         function renderFeatureStage(tab) {
             var panel = document.getElementById('featureStagePanel');
             var urlEl = document.getElementById('featureWindowUrl');
             var tagEl = document.getElementById('featureWindowTag');
 
             if (tab === 'search') {
-                urlEl.textContent = 'kenset.me/browse#command-palette';
-                tagEl.textContent = 'Ctrl + K anywhere';
+                urlEl.textContent = 'Kenset/browse#command-palette';
+                tagEl.textContent = 'Ctrl / ⌘ + K opens search';
                 var matches = cmdIndex.filter(function (item) {
                     return !cmdQuery || item.title.toLowerCase().indexOf(cmdQuery.toLowerCase()) !== -1 || item.path.toLowerCase().indexOf(cmdQuery.toLowerCase()) !== -1;
                 });
@@ -2332,7 +2326,7 @@
                     '<div class="cmd-stage">' +
                         '<div class="cmd-palette">' +
                             '<div class="cmd-input-row">' +
-                                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8A93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+                                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--ink-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
                                 '<input id="cmdMockInput" type="text" value="' + cmdQuery.replace(/"/g, '&quot;') + '" placeholder="Search notes, PYQs, or course codes (e.g. EMI, PYQ, Python)..." aria-label="Search command palette mockup">' +
                                 '<span class="kbd">ESC</span>' +
                             '</div>' +
@@ -2352,7 +2346,7 @@
                                         '</div>' +
                                         '<span class="file-size">' + m.size + '</span>' +
                                     '</div>';
-                                }).join('') : '<div style="padding:18px;text-align:center;font-size:13px;color:#8A8A93;">No matches for "' + cmdQuery + '"</div>') +
+                                }).join('') : '<div class="empty-state">No matches for "' + cmdQuery + '"</div>') +
                             '</div>' +
                         '</div>' +
                     '</div>';
@@ -2376,7 +2370,7 @@
                     });
                 });
             } else if (tab === 'preview') {
-                urlEl.textContent = 'kenset.me/browse#pdf-preview';
+                urlEl.textContent = 'Kenset/browse#pdf-preview';
                 tagEl.textContent = 'PDF.js Reader';
                 var doc = pdfDocs[pdfActiveDoc];
                 var safePage = Math.max(1, Math.min(pdfPage, doc.pages.length));
@@ -2423,7 +2417,7 @@
                     renderFeatureStage('preview');
                 });
             } else if (tab === 'compare') {
-                urlEl.textContent = 'kenset.me/browse#split-compare';
+                urlEl.textContent = 'Kenset/browse#split-compare';
                 tagEl.textContent = 'Dual Pane View';
                 panel.innerHTML =
                     '<div class="feature-caption-bar">' +
@@ -2442,60 +2436,36 @@
                         '<div class="compare-pane">' +
                             '<div class="compare-header">' +
                                 '<span>EE302_2024_Solution_Key.pdf</span>' +
-                                '<span class="file-badge" style="background:rgba(147,51,234,0.1);color:#7C3AED;">Solutions</span>' +
+                                '<span class="file-badge accent">Solutions</span>' +
                             '</div>' +
                             '<div class="compare-q"><strong>Step 1: Swing Equation</strong>M * d^2(delta)/dt^2 = P_m - P_e = P_m - P_max * sin(delta). Area A1 (accelerating) must equal Area A2 (decelerating).</div>' +
                             '<div class="compare-q"><strong>Step 2: Bus 2 Voltage</strong>V2^(1) = (1 / Y22) * [ (P2 - jQ2)/V2* - Y21*V1 - Y23*V3 ] = 0.984 &angle; -3.12&deg; p.u.</div>' +
                         '</div>' +
                     '</div>';
-            } else if (tab === 'zip') {
-                urlEl.textContent = 'kenset.me/browse#batch-zip';
-                tagEl.textContent = 'JSZip Local';
-                var selectedCount = 0;
-                var totalMB = 0;
-                zipItems.forEach(function (it, idx) {
-                    if (zipChecked[idx]) {
-                        selectedCount++;
-                        totalMB += it.sizeMB;
-                    }
-                });
+            } else if (tab === 'downloads') {
+                urlEl.textContent = 'Kenset/browse#download';
+                tagEl.textContent = 'Browser-native';
                 panel.innerHTML =
                     '<div class="feature-caption-bar">' +
-                        '<p><strong>Batch ZIP Export:</strong> Tick the files you need and package them client-side in one click.</p>' +
-                        '<span class="file-badge">' + selectedCount + ' selected</span>' +
+                        '<p><strong>Direct downloads:</strong> The browser receives a streamed file response and handles the transfer natively.</p>' +
+                        '<span class="file-badge">Direct download</span>' +
                     '</div>' +
-                    '<div class="zip-stage">' +
-                        '<div style="display:flex;flex-direction:column;gap:8px;">' +
-                            zipItems.map(function (it, idx) {
-                                var isOn = zipChecked[idx];
-                                return '<div class="zip-row' + (isOn ? ' checked' : '') + '" data-zip-idx="' + idx + '">' +
-                                    '<div style="display:flex;align-items:center;">' +
-                                        '<span class="zip-check">' + (isOn ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '') + '</span>' +
-                                        '<span style="font-size:13.5px;font-weight:500;">' + it.name + '</span>' +
-                                    '</div>' +
-                                    '<span class="file-size">' + it.sizeMB.toFixed(1) + ' MB</span>' +
-                                '</div>';
-                            }).join('') +
-                        '</div>' +
-                        '<div class="zip-footer">' +
-                            '<span style="font-size:13px;color:#666666;"><strong style="color:#111111;">' + selectedCount + ' files</strong> &middot; ' + totalMB.toFixed(1) + ' MB bundle</span>' +
-                            '<a href="/browse/" class="pill-cta" style="padding:7px 15px;font-size:12.5px;">Download ZIP &rarr;</a>' +
+                    '<div style="min-height:340px;display:flex;align-items:center;justify-content:center;padding:24px;">' +
+                        '<div class="download-preview-card">' +
+                            '<div style="display:flex;align-items:center;gap:14px;">' +
+                                '<span class="file-icon-box pdf" style="width:42px;height:42px;">PDF</span>' +
+                                '<div class="download-preview-file"><strong>EE302_EndSem_2024.pdf</strong><span>8.4 MB &middot; verified file</span></div>' +
+                                '<span class="download-ready">Ready</span>' +
+                            '</div>' +
+                            '<a href="/browse" class="pill-cta" style="display:flex;justify-content:center;margin-top:16px;padding:10px 15px;">Open Kenset &rarr;</a>' +
                         '</div>' +
                     '</div>';
-
-                panel.querySelectorAll('.zip-row').forEach(function (row) {
-                    row.addEventListener('click', function () {
-                        var idx = parseInt(row.getAttribute('data-zip-idx'), 10);
-                        zipChecked[idx] = !zipChecked[idx];
-                        renderFeatureStage('zip');
-                    });
-                });
             } else if (tab === 'contribute') {
-                urlEl.textContent = 'kenset.me/contributors';
+                urlEl.textContent = 'Kenset/contributors';
                 tagEl.textContent = 'Community Sync';
                 panel.innerHTML =
                     '<div class="feature-caption-bar">' +
-                        '<p><strong>2-Min Contribute:</strong> Paste a Google Drive link with course details and get credited automatically.</p>' +
+                        '<p><strong>Invite-only Access:</strong> Use an invitation to open the private Kenset library.</p>' +
                         '<span class="file-badge">Verified intake</span>' +
                     '</div>' +
                     '<div class="contrib-stage">' +
@@ -2503,7 +2473,7 @@
                             '<div class="mock-field"><label>Course / Branch</label><div class="mock-input">3rd Sem · Control Systems (EE252)</div></div>' +
                             '<div class="mock-field"><label>Drive Folder Link</label><div class="mock-input">https://drive.google.com/drive/folders/1k...</div></div>' +
                             '<div class="mock-field"><label>Your Name (for credits)</label><div class="mock-input">Credited on contributors.json</div></div>' +
-                            '<div style="margin-top:4px;"><a href="/browse/" class="pill-cta" style="padding:8px 16px;font-size:12.5px;">Open Contribute Sheet</a></div>' +
+                            '<div style="margin-top:4px;"><a href="/login" class="pill-cta" style="padding:8px 16px;font-size:12.5px;">Request an invitation</a></div>' +
                         '</div>' +
                         '<div class="contrib-wall">' +
                             '<div class="sidebar-label" style="padding-left:0;">Recent Helpers</div>' +
@@ -2512,7 +2482,7 @@
                                 return '<div class="contrib-person">' +
                                     '<div style="display:flex;align-items:center;">' +
                                         '<span class="contrib-avatar">' + initials + '</span>' +
-                                        '<span style="font-weight:500;">' + (c.name || 'NITK Student') + '</span>' +
+                                        '<span style="font-weight:500;">' + (c.name || 'Student Contributor') + '</span>' +
                                     '</div>' +
                                     '<span class="file-badge">' + (c.badge || 'Helper') + '</span>' +
                                 '</div>';
@@ -2561,23 +2531,8 @@
             });
         });
 
-        /* Changelog Modal */
-        function openChangelog() {
-            var modal = document.getElementById('changelogModal');
-            modal.classList.add('open');
-            fetch('/changelog.json?t=' + Date.now())
-                .then(function (r) { return r.ok ? r.json() : null; })
-                .then(function (data) {
-                    if (data && Array.isArray(data.days) && data.days.length) {
-                        var list = document.getElementById('changelogList');
-                        var dynamicHtml = data.days.slice(0, 4).map(function (d) {
-                            return '<div class="cl-entry"><div class="cl-head"><span class="cl-ver">Archive Sync</span><span class="cl-date">' + (d.date || '') + '</span></div><p>' + (d.count || 0) + ' new academic files indexed into the vault.</p></div>';
-                        }).join('');
-                        if (dynamicHtml) list.insertAdjacentHTML('beforeend', dynamicHtml);
-                    }
-                })
-                .catch(function () {});
-        }
+        /* Changelog lives behind the signed-in API now. */
+        function openChangelog() { window.location.assign('/changelog'); }
 
         function closeChangelog() {
             document.getElementById('changelogModal').classList.remove('open');

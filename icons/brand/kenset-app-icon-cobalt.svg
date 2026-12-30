@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Kenset App Icon — Kenset Cobalt</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#0077C0"/>
+  <g id="symbol">
+    <rect x="52" y="46" width="36" height="160" rx="6" fill="#FAFAFA"/>
+    <path fill="#C7EEFF" d="M 158 46 H 204 L 102 148 V 102 Z"/>
+    <path fill="#FAFAFA" d="M 111 159 L 134 136 L 204 206 H 158 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Changelog · Kenset</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <script src="/js/theme.js?v=1.0"></script>
+    <style>
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,var(--accent-soft),transparent 45%),var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;padding:2rem}.wrap{width:min(100%,860px);margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}.brand{font-weight:800;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}.back{color:var(--accent);text-decoration:none}h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0}.eyebrow{color:var(--green);font:600 .75rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.intro{color:var(--muted);line-height:1.65}.list{display:grid;gap:.8rem;margin-top:2rem}.item{padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem}.item strong{display:block;margin-bottom:.35rem}.item span{color:var(--muted);font:500 .78rem 'JetBrains Mono',monospace}.empty,.error{margin-top:2rem;padding:1.2rem;border:1px solid var(--line);border-radius:1rem;color:var(--muted);background:var(--panel)}.error{color:var(--danger)}
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <header class="top"><a class="brand" href="/">File<span>Vault</span></a><a class="back" href="/dashboard">Back to vault</a></header>
+        <p class="eyebrow">Product updates</p>
+        <h1>Changelog</h1>
+        <p class="intro">Recent changes to Kenset.</p>
+        <section id="changes" class="list" aria-live="polite"><p class="empty">Loading changes…</p></section>
+    </main>
+    <script src="/js/clerk-auth.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script>
+        (async function () {
+            if (!(await window.FVAuthGuard.require({ next: '/changelog' }))) return;
+            var host = document.getElementById('changes');
+            try {
+                var response = await window.FVClerk.fetch('/api/v1/changelog');
+                if (!response.ok) throw new Error('Could not load the changelog.');
+                var envelope = await response.json();
+                var data = envelope && envelope.data && envelope.data.items ? envelope.data.items : {};
+                var days = Array.isArray(data.days) ? data.days : [];
+                if (!days.length) { host.innerHTML = '<p class="empty">No recent changes to show.</p>'; return; }
+                host.replaceChildren();
+                days.forEach(function (day) {
+                    var article = document.createElement('article'); article.className = 'item';
+                    var title = document.createElement('strong'); title.textContent = (Number(day.count) || 0) + ' file' + (Number(day.count) === 1 ? '' : 's') + ' indexed';
+                    var date = document.createElement('span'); date.textContent = day.date || '';
+                    article.append(title, date); host.appendChild(article);
+                });
+            } catch (error) {
+                var notice = document.createElement('p');
+                notice.className = 'error';
+                notice.textContent = error.message || 'Could not load the changelog.';
+                host.replaceChildren(notice);
+            }
+        })();
+    </script>
+</body>
+</html>
