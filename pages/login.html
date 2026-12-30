@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Sign in · Kenset</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <script src="/js/theme.js?v=1.0"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse 60% 45% at 50% 0%, var(--accent-soft), transparent 60%), var(--bg);
+            color: var(--text);
+            font-family: Outfit, system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .auth-shell {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+        }
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--text);
+        }
+        .brand span { color: var(--accent); }
+        .auth-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .label {
+            margin: 0;
+            font: 600 0.72rem 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--green);
+        }
+        .auth-heading h1 {
+            margin: 0;
+            font-size: clamp(1.75rem, 4vw, 2.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+        .auth-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+            line-height: 1.5;
+            max-width: 34ch;
+        }
+        .clerk-mount {
+            width: 100%;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .clerk-mount > *,
+        .clerk-mount [class*="cl-rootBox"] {
+            margin-inline: auto !important;
+            max-width: 100% !important;
+        }
+        .clerk-mount [class*="cl-cardBox"],
+        .clerk-mount [class*="cl-card"] {
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        .auth-error {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            color: var(--danger);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .auth-error[hidden] { display: none; }
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .auth-links .back { color: var(--muted); font-size: 0.86rem; }
+        @media (max-width: 520px) {
+            body { padding: 1.5rem 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-shell" aria-live="polite">
+        <a class="brand" href="/">File<span>Vault</span></a>
+
+        <div class="auth-heading">
+            <p class="label">Private academic library</p>
+            <h1 id="authTitle">Sign in</h1>
+            <p id="authDescription">Use the email address associated with your invitation.</p>
+        </div>
+
+        <div id="clerkMount" class="clerk-mount"></div>
+        <p id="authError" class="auth-error" role="alert" hidden></p>
+
+        <div class="auth-links">
+            <span id="signupLinkWrap">Need an account? <a id="signupLink" href="/signup">Sign up / Request an invite</a></span>
+            <a class="back" href="/">← Back to the welcome page</a>
+        </div>
+    </main>
+
+    <script src="/js/clerk-auth.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script>
+        (async function () {
+            var params = new URLSearchParams(location.search);
+
+            // Preserve compatibility with older invitation links pointing to /login.
+            if (params.has('__clerk_ticket') || params.get('mode') === 'sign-up') {
+                params.delete('mode');
+                var qs = params.toString();
+                location.replace('/signup' + (qs ? '?' + qs : ''));
+                return;
+            }
+
+            var next = params.get('next') || '/dashboard';
+            try {
+                var parsed = new URL(next, location.origin);
+                if (parsed.origin !== location.origin || parsed.pathname.includes('..')) next = '/dashboard';
+                else next = parsed.pathname + parsed.search + parsed.hash;
+            } catch (_) { next = '/dashboard'; }
+
+            var signupUrl = '/signup' + (params.get('next') ? '?next=' + encodeURIComponent(next) : '');
+            var signupLink = document.getElementById('signupLink');
+            if (signupLink) signupLink.href = signupUrl;
+
+            var title = document.getElementById('authTitle');
+            var description = document.getElementById('authDescription');
+            var errorEl = document.getElementById('authError');
+
+            try {
+                var clerk = await window.FVClerk.load();
+                if (clerk.user) {
+                    var check = await window.FVClerk.fetch('/api/v1/me');
+                    if (check.ok) { location.replace(next); return; }
+                    try { await clerk.signOut(); } catch (_) {}
+                }
+                var mount = document.getElementById('clerkMount');
+                clerk.mountSignIn(mount, { signUpUrl: signupUrl, fallbackRedirectUrl: next });
+            } catch (error) {
+                title.textContent = 'Sign-in is unavailable';
+                description.textContent = 'Could not load sign in. Try again shortly.';
+                errorEl.textContent = error.message || 'Sign-in service failed to initialize.';
+                errorEl.hidden = false;
+            }
+        })();
+    </script>
+</body>
+</html>

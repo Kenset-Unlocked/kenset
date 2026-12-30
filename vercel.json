@@ -1,0 +1,19 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "regions": ["bom1"],
+  "rewrites": [
+    { "source": "/dashboard", "destination": "/pages/dashboard.html" },
+    { "source": "/login", "destination": "/pages/login.html" },
+    { "source": "/signup", "destination": "/pages/signup.html" },
+    { "source": "/browse", "destination": "/pages/browse.html" },
+    { "source": "/about", "destination": "/pages/about.html" },
+    { "source": "/contributors", "destination": "/pages/contributors.html" },
+    { "source": "/profile", "destination": "/pages/profile.html" },
+    { "source": "/links", "destination": "/pages/links.html" },
+    { "source": "/changelog", "destination": "/pages/changelog.html" }
+  ],
+  "crons": [
+    { "path": "/api/v1/internal/refresh-tree", "schedule": "17 3 * * *" }
+  ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Links · Kenset</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/themes.css?v=1.0">
+    <script src="/js/theme.js?v=1.0"></script>
+    <style>
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,var(--accent-soft),transparent 45%),var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;padding:2rem}.wrap{width:min(100%,860px);margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}.brand{font-weight:800;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}.back{color:var(--accent);text-decoration:none}h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0}.eyebrow{color:var(--green);font:600 .75rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.intro{color:var(--muted);line-height:1.65}.list{display:grid;gap:.8rem;margin-top:2rem}.item{display:block;padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem;color:var(--text);text-decoration:none}.item:hover{border-color:var(--accent)}.item strong{display:block;margin-bottom:.25rem}.item span{color:var(--muted);font-size:.93rem;line-height:1.5}.empty,.error{margin-top:2rem;padding:1.2rem;border:1px solid var(--line);border-radius:1rem;color:var(--muted);background:var(--panel)}.error{color:var(--danger)}
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <header class="top"><a class="brand" href="/">File<span>Vault</span></a><a class="back" href="/dashboard">Back to vault</a></header>
+        <p class="eyebrow">Curated resources</p>
+        <h1>Useful links</h1>
+        <p class="intro">A short list of resources maintained with the Kenset app.</p>
+        <section id="links" class="list" aria-live="polite"><p class="empty">Loading links…</p></section>
+    </main>
+    <script src="/js/clerk-auth.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script>
+        (async function () {
+            if (!(await window.FVAuthGuard.require({ next: '/links' }))) return;
+            var host = document.getElementById('links');
+            try {
+                var response = await window.FVClerk.fetch('/api/v1/links');
+                if (!response.ok) throw new Error('Could not load links.');
+                var envelope = await response.json();
+                var items = envelope && envelope.data && Array.isArray(envelope.data.items) ? envelope.data.items : [];
+                if (!items.length) { host.innerHTML = '<p class="empty">No links have been added yet.</p>'; return; }
+                host.replaceChildren();
+                items.slice().sort(function (a, b) { return (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0); }).forEach(function (item) {
+                    try {
+                        var url = new URL(item.url);
+                        if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+                        var link = document.createElement('a');
+                        link.className = 'item'; link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+                        var label = document.createElement('strong'); label.textContent = item.label || url.hostname;
+                        var description = document.createElement('span'); description.textContent = item.description || url.href;
+                        link.append(label, description); host.appendChild(link);
+                    } catch (_) {}
+                });
+                if (!host.children.length) host.innerHTML = '<p class="empty">No valid links are available.</p>';
+            } catch (error) {
+                var notice = document.createElement('p');
+                notice.className = 'error';
+                notice.textContent = error.message || 'Could not load links.';
+                host.replaceChildren(notice);
+            }
+        })();
+    </script>
+</body>
+</html>
